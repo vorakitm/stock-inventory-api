@@ -1,9 +1,17 @@
+import { swagger } from "@elysiajs/swagger"
 import { Elysia, t } from "elysia"
 import { PrismaClient } from "@prisma/client"
 
 const db = new PrismaClient()
 
 const app = new Elysia()
+
+.use(swagger({
+  path: "/docs",
+  documentation: {
+    info: { title: "Inventory Management API", version: "1.0.0" }
+  }
+}))
 
   .get("/inventory", async ({ query }) => {
     const isLowStock = query.low_stock === "true"
